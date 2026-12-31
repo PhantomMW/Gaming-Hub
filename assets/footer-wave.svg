@@ -43,7 +43,7 @@
       GAMING HUB • ENGINEERED IN BARE-METAL C FOR STM32F401CC
     </text>
     <text x="600" y="80" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="11.5" font-weight="700" fill="#8BFCE0">
-      MIT License • Built by Mohammed Wael Nabil, Youssef Sherif Abd Elgawwad &amp; Ahmed Khaled Abdelaziz
+      MIT License • Designed &amp; Engineered by Mohammed Wael Nabil (@PhantomMW)
     </text>
     <text x="600" y="102" text-anchor="middle" font-family="'JetBrains Mono','Consolas',monospace" font-size="10.5" fill="#93C5FD">
       ⭐ Star this repository if you enjoyed exploring bare-metal STM32 embedded engineering!

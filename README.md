@@ -36,7 +36,7 @@
   <a href="#-dds-audio-engine--8-bit-r-2r-dac"><strong>DDS Audio</strong></a> &nbsp;•&nbsp;
   <a href="#-bare-metal-software-architecture"><strong>Drivers</strong></a> &nbsp;•&nbsp;
   <a href="#-build-flash--docker"><strong>Build &amp; Docker</strong></a> &nbsp;•&nbsp;
-  <a href="#-team"><strong>Team</strong></a>
+  <a href="#-author"><strong>Author</strong></a>
 </p>
 
 </div>
@@ -436,17 +436,29 @@ docker run --rm -it ghcr.io/phantommw/gaming-hub-build:latest
 
 <img src="assets/neon-divider.svg" alt="" width="100%" />
 
-## 👨‍💻 Team
-
-Built with passion for bare-metal embedded systems by:
+## 👨‍💻 Author
 
 <div align="center">
 
-| Developer | Role |
-| :--- | :--- |
-| **Mohammed Wael Nabil** ([@PhantomMW](https://github.com/PhantomMW)) | Embedded Firmware, Bare-Metal Drivers, System Architecture &amp; DevOps |
-| **Youssef Sherif Abd Elgawwad** | Embedded Firmware, Hardware Integration &amp; Game Development |
-| **Ahmed Khaled Abdelaziz** | Embedded Firmware, Peripheral Interfacing &amp; Testing |
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/PhantomMW">
+        <img src="https://avatars.githubusercontent.com/u/192378215?v=4" width="120" alt="Mohammed Wael Nabil" />
+      </a>
+    </td>
+    <td align="left">
+      <h3>Mohammed Wael Nabil &nbsp;<code>@PhantomMW</code></h3>
+      <p><strong>Mechatronics Engineering Student</strong> • Embedded Systems, Robotics &amp; AI • 📍 Giza, Egypt</p>
+      <p>Designed, architected, and engineered <strong>Gaming Hub</strong> end-to-end — from 12 register-level STM32F401CC drivers and flicker-free ST7735S TFT graphics to dual-74HC595 LED multiplexing, interrupt-driven NEC IR decoding, 8 kHz DDS R-2R DAC audio synthesis, and containerized ARM GCC builds.</p>
+      <p>
+        <a href="https://github.com/PhantomMW"><img src="https://img.shields.io/badge/GitHub-PhantomMW-00F5A0?style=for-the-badge&logo=github&logoColor=060913" alt="GitHub" /></a>
+        <a href="https://www.linkedin.com/in/mohammed-wael-nabil"><img src="https://img.shields.io/badge/LinkedIn-Connect-00D9F5?style=for-the-badge&logo=linkedin&logoColor=060913" alt="LinkedIn" /></a>
+        <a href="https://phantommw.vercel.app"><img src="https://img.shields.io/badge/Portfolio-phantommw.vercel.app-FF9F1C?style=for-the-badge&logo=vercel&logoColor=060913" alt="Portfolio" /></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
 </div>
 
