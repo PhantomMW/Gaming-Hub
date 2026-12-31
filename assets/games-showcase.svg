@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-label="Live Animated Showcase of All 4 Gaming Hub Games">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0D172B"/>
+      <stop offset="100%" stop-color="#070C18"/>
+    </linearGradient>
+    <filter id="gGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: 16px; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; }
+    .sub { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 11.5px; fill: #93B2D1; }
+
+    /* Panel 1: Math Quiz cycling selection */
+    .mq-sel-1 { animation: sel1 4s step-end infinite; }
+    .mq-sel-2 { animation: sel2 4s step-end infinite; }
+    .mq-sel-3 { animation: sel3 4s step-end infinite; }
+    .mq-sel-4 { animation: sel4 4s step-end infinite; }
+
+    @keyframes sel1 { 0%, 24% { stroke: #00F5A0; stroke-width: 2.5; fill: #0F3D2E; } 25%, 100% { stroke: #334155; stroke-width: 1; fill: #1E293B; } }
+    @keyframes sel2 { 25%, 49% { stroke: #00F5A0; stroke-width: 2.5; fill: #0F3D2E; } 0%, 24%, 50%, 100% { stroke: #334155; stroke-width: 1; fill: #1E293B; } }
+    @keyframes sel3 { 50%, 74% { stroke: #00F5A0; stroke-width: 2.5; fill: #0F3D2E; } 0%, 49%, 75%, 100% { stroke: #334155; stroke-width: 1; fill: #1E293B; } }
+    @keyframes sel4 { 75%, 100% { stroke: #00F5A0; stroke-width: 2.5; fill: #0F3D2E; } 0%, 74% { stroke: #334155; stroke-width: 1; fill: #1E293B; } }
+
+    /* Panel 2: Memory cards flip glow */
+    .mem-card-a { animation: memRevealA 4.8s ease-in-out infinite; }
+    .mem-card-b { animation: memRevealB 4.8s ease-in-out infinite; }
+    .mem-num-a { animation: numShowA 4.8s ease-in-out infinite; }
+    .mem-num-b { animation: numShowB 4.8s ease-in-out infinite; }
+
+    @keyframes memRevealA {
+      0%, 15% { fill: #1E293B; stroke: #475569; }
+      20%, 80% { fill: #F8FAFC; stroke: #00F5A0; }
+      85%, 100% { fill: #1E293B; stroke: #475569; }
+    }
+    @keyframes memRevealB {
+      0%, 35% { fill: #1E293B; stroke: #475569; }
+      40%, 80% { fill: #F8FAFC; stroke: #00F5A0; }
+      85%, 100% { fill: #1E293B; stroke: #475569; }
+    }
+    @keyframes numShowA {
+      0%, 15% { opacity: 0; }
+      20%, 80% { opacity: 1; }
+      85%, 100% { opacity: 0; }
+    }
+    @keyframes numShowB {
+      0%, 35% { opacity: 0; }
+      40%, 80% { opacity: 1; }
+      85%, 100% { opacity: 0; }
+    }
+
+    /* Panel 3: Snake movement */
+    .snk { animation: snakePath 4.4s ease-in-out infinite; }
+    .snk-food { animation: foodGlow 1.1s ease-in-out infinite; }
+    @keyframes snakePath {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(52px, 0px); }
+      50% { transform: translate(52px, 32px); }
+      75% { transform: translate(0px, 32px); }
+    }
+    @keyframes foodGlow {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* Panel 4: Music Maker waveform and note cycle */
+    .wave-scroll {
+      stroke-dasharray: 12 4;
+      animation: waveRun 1.2s linear infinite;
+    }
+    .note-1 { animation: noteCyc 4.8s step-end 0s infinite; opacity: 0; }
+    .note-2 { animation: noteCyc 4.8s step-end 1.2s infinite; opacity: 0; }
+    .note-3 { animation: noteCyc 4.8s step-end 2.4s infinite; opacity: 0; }
+    .note-4 { animation: noteCyc 4.8s step-end 3.6s infinite; opacity: 0; }
+    @keyframes waveRun {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes noteCyc {
+      0%, 24.9% { opacity: 1; }
+      25%, 100% { opacity: 0; }
+    }
+    .meq1 { transform-box: fill-box; transform-origin: bottom; animation: meqA 0.8s ease-in-out infinite; }
+    .meq2 { transform-box: fill-box; transform-origin: bottom; animation: meqB 0.65s ease-in-out infinite; }
+    .meq3 { transform-box: fill-box; transform-origin: bottom; animation: meqC 0.95s ease-in-out infinite; }
+    .meq4 { transform-box: fill-box; transform-origin: bottom; animation: meqD 0.72s ease-in-out infinite; }
+    @keyframes meqA { 0%,100%{transform:scaleY(0.35);} 50%{transform:scaleY(1);} }
+    @keyframes meqB { 0%,100%{transform:scaleY(0.9);} 50%{transform:scaleY(0.3);} }
+    @keyframes meqC { 0%,100%{transform:scaleY(0.45);} 50%{transform:scaleY(1);} }
+    @keyframes meqD { 0%,100%{transform:scaleY(0.85);} 50%{transform:scaleY(0.4);} }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="1196" height="346" rx="18" fill="#060B16" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- ================= PANEL 1: MATH QUIZ ================= -->
+  <g transform="translate(22, 20)">
+    <rect x="0" y="0" width="272" height="310" rx="14" fill="url(#panelBg)" stroke="#00F5A0" stroke-width="1.4" stroke-opacity="0.7"/>
+    <text class="title" x="136" y="28" text-anchor="middle" fill="#00F5A0">01 • MATH QUIZ</text>
+    <text class="sub" x="136" y="46" text-anchor="middle">8 Questions • +  −  ×  ÷  • 3 Tiers</text>
+
+    <!-- TFT Screen Mock -->
+    <rect x="22" y="60" width="228" height="202" rx="10" fill="#041540" stroke="#2563EB" stroke-width="1.5"/>
+    <text class="mono" x="136" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#00F5A0">MATH QUIZ</text>
+    <text class="mono" x="34" y="96" font-size="9.5" fill="#E2E8F0">Q 5/8</text>
+    <text class="mono" x="236" y="96" text-anchor="end" font-size="9.5" fill="#E2E8F0">SCORE: 4</text>
+
+    <!-- Question Box -->
+    <rect x="34" y="106" width="204" height="44" rx="6" fill="#020617" stroke="#FF8C00" stroke-width="2.2"/>
+    <text class="mono" x="136" y="134" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">24 × 6 = ?</text>
+
+    <!-- 2x2 Answer Grid -->
+    <rect class="mq-sel-1" x="36" y="162" width="94" height="34" rx="5"/>
+    <text class="mono" x="83" y="184" text-anchor="middle" font-size="14" font-weight="800" fill="#F8FAFC">132</text>
+
+    <rect class="mq-sel-2" x="142" y="162" width="94" height="34" rx="5"/>
+    <text class="mono" x="189" y="184" text-anchor="middle" font-size="14" font-weight="800" fill="#00F5A0">144 ✓</text>
+
+    <rect class="mq-sel-3" x="36" y="204" width="94" height="34" rx="5"/>
+    <text class="mono" x="83" y="226" text-anchor="middle" font-size="14" font-weight="800" fill="#F8FAFC">148</text>
+
+    <rect class="mq-sel-4" x="142" y="204" width="94" height="34" rx="5"/>
+    <text class="mono" x="189" y="226" text-anchor="middle" font-size="14" font-weight="800" fill="#F8FAFC">156</text>
+
+    <text class="mono" x="136" y="254" text-anchor="middle" font-size="8.5" fill="#93C5FD">UP/DOWN: MOVE • SEL: PICK</text>
+    <text class="mono" x="136" y="290" text-anchor="middle" font-size="10.5" fill="#6EE7B7">Balanced Op Cycle • Zero LCG Bias</text>
+  </g>
+
+  <!-- ================= PANEL 2: MEMORY MATCH ================= -->
+  <g transform="translate(316, 20)">
+    <rect x="0" y="0" width="272" height="310" rx="14" fill="url(#panelBg)" stroke="#00D9F5" stroke-width="1.4" stroke-opacity="0.7"/>
+    <text class="title" x="136" y="28" text-anchor="middle" fill="#00D9F5">02 • MEMORY MATCH</text>
+    <text class="sub" x="136" y="46" text-anchor="middle">8 Cards (4 Pairs) • Timed Peek</text>
+
+    <!-- TFT Screen Mock -->
+    <rect x="22" y="60" width="228" height="202" rx="10" fill="#041540" stroke="#0284C7" stroke-width="1.5"/>
+    <text class="mono" x="136" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#00F5A0">MEMORY</text>
+    <text class="mono" x="34" y="96" font-size="9.5" fill="#E2E8F0">MOVES: 4</text>
+    <text class="mono" x="236" y="96" text-anchor="end" font-size="9.5" fill="#E2E8F0">PAIRS: 2/4</text>
+
+    <!-- 2x4 Card Grid -->
+    <!-- Row 1 -->
+    <rect x="38" y="106" width="90" height="28" rx="5" fill="#F8FAFC" stroke="#00F5A0" stroke-width="2"/>
+    <text class="mono" x="83" y="125" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">1</text>
+
+    <rect class="mem-card-a" x="144" y="106" width="90" height="28" rx="5" stroke-width="2"/>
+    <text class="mono" x="189" y="125" text-anchor="middle" font-size="14" font-weight="800" fill="#94A3B8">?</text>
+    <text class="mono mem-num-a" x="189" y="125" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">3</text>
+
+    <!-- Row 2 -->
+    <rect x="38" y="140" width="90" height="28" rx="5" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+    <text class="mono" x="83" y="159" text-anchor="middle" font-size="14" font-weight="800" fill="#94A3B8">?</text>
+
+    <rect x="144" y="140" width="90" height="28" rx="5" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+    <text class="mono" x="189" y="159" text-anchor="middle" font-size="14" font-weight="800" fill="#94A3B8">?</text>
+
+    <!-- Row 3 -->
+    <rect class="mem-card-b" x="38" y="174" width="90" height="28" rx="5" stroke-width="2"/>
+    <text class="mono" x="83" y="193" text-anchor="middle" font-size="14" font-weight="800" fill="#94A3B8">?</text>
+    <text class="mono mem-num-b" x="83" y="193" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">3</text>
+
+    <rect x="144" y="174" width="90" height="28" rx="5" fill="#F8FAFC" stroke="#00F5A0" stroke-width="2"/>
+    <text class="mono" x="189" y="193" text-anchor="middle" font-size="14" font-weight="900" fill="#0F172A">1</text>
+
+    <!-- Row 4 -->
+    <rect x="38" y="208" width="90" height="28" rx="5" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+    <text class="mono" x="83" y="227" text-anchor="middle" font-size="14" font-weight="800" fill="#94A3B8">?</text>
+
+    <rect x="144" y="208" width="90" height="28" rx="5" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+    <text class="mono" x="189" y="227" text-anchor="middle" font-size="14" font-weight="800" fill="#94A3B8">?</text>
+
+    <text class="mono" x="136" y="254" text-anchor="middle" font-size="8.5" fill="#93C5FD">EASY 1.2s • MED 0.8s • HARD 0.5s</text>
+    <text class="mono" x="136" y="290" text-anchor="middle" font-size="10.5" fill="#67E8F9">Best Moves High-Score Tracker</text>
+  </g>
+
+  <!-- ================= PANEL 3: SNAKE ================= -->
+  <g transform="translate(610, 20)">
+    <rect x="0" y="0" width="272" height="310" rx="14" fill="url(#panelBg)" stroke="#FF9F1C" stroke-width="1.4" stroke-opacity="0.7"/>
+    <text class="title" x="136" y="28" text-anchor="middle" fill="#FF9F1C">03 • SNAKE</text>
+    <text class="sub" x="136" y="46" text-anchor="middle">20×16 TFT Arena • Toroidal Wrap</text>
+
+    <!-- TFT Screen Mock -->
+    <rect x="22" y="60" width="228" height="202" rx="10" fill="#02050B" stroke="#D97706" stroke-width="1.5"/>
+    <text class="mono" x="136" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#00F5A0">SNAKE</text>
+    <text class="mono" x="34" y="96" font-size="9.5" fill="#E2E8F0">SCORE: 12</text>
+    <text class="mono" x="236" y="96" text-anchor="end" font-size="9.5" fill="#FF9F1C">LEN: 17/30</text>
+
+    <!-- Bordered Playfield -->
+    <rect x="34" y="104" width="204" height="132" rx="4" fill="#050914" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Subtle Grid Lines -->
+    <g stroke="#111C33" stroke-width="0.6">
+      <line x1="68" y1="104" x2="68" y2="236"/><line x1="102" y1="104" x2="102" y2="236"/>
+      <line x1="136" y1="104" x2="136" y2="236"/><line x1="170" y1="104" x2="170" y2="236"/>
+      <line x1="204" y1="104" x2="204" y2="236"/>
+      <line x1="34" y1="137" x2="238" y2="137"/><line x1="34" y1="170" x2="238" y2="170"/>
+      <line x1="34" y1="203" x2="238" y2="203"/>
+    </g>
+
+    <!-- Animated Snake Segments -->
+    <g class="snk">
+      <rect x="52" y="140" width="12" height="12" rx="2" fill="#64748B"/>
+      <rect x="66" y="140" width="12" height="12" rx="2" fill="#94A3B8"/>
+      <rect x="80" y="140" width="12" height="12" rx="2" fill="#CBD5E1"/>
+      <rect x="94" y="140" width="12" height="12" rx="2" fill="#E2E8F0"/>
+      <rect x="108" y="140" width="12" height="12" rx="2.5" fill="#00F5A0" filter="url(#gGlow)"/>
+    </g>
+
+    <!-- Pulsing Orange Food -->
+    <rect class="snk-food" x="192" y="176" width="12" height="12" rx="3" fill="#FF8C00" filter="url(#gGlow)"/>
+
+    <text class="mono" x="136" y="254" text-anchor="middle" font-size="8.5" fill="#FDE68A">UP: CCW • DOWN: CW • SEL: EXIT</text>
+    <text class="mono" x="136" y="290" text-anchor="middle" font-size="10.5" fill="#FDBA74">240ms / 180ms / 120ms Tick</text>
+  </g>
+
+  <!-- ================= PANEL 4: MUSIC MAKER ================= -->
+  <g transform="translate(904, 20)">
+    <rect x="0" y="0" width="272" height="310" rx="14" fill="url(#panelBg)" stroke="#A78BFA" stroke-width="1.4" stroke-opacity="0.7"/>
+    <text class="title" x="136" y="28" text-anchor="middle" fill="#C4B5FD">04 • MUSIC MAKER</text>
+    <text class="sub" x="136" y="46" text-anchor="middle">14 Notes (DO4–SI5) • 8-Bit DAC</text>
+
+    <!-- TFT Screen Mock -->
+    <rect x="22" y="60" width="228" height="202" rx="10" fill="#050816" stroke="#7C3AED" stroke-width="1.5"/>
+    <text class="mono" x="136" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#00F5A0">MUSIC MAKER</text>
+
+    <!-- Animated Cycling Note Display -->
+    <rect x="52" y="92" width="168" height="52" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.5"/>
+    <text class="mono note-1" x="136" y="128" text-anchor="middle" font-size="28" font-weight="900" fill="#FFFFFF" filter="url(#gGlow)">DO4</text>
+    <text class="mono note-2" x="136" y="128" text-anchor="middle" font-size="28" font-weight="900" fill="#00F5A0" filter="url(#gGlow)">MI4</text>
+    <text class="mono note-3" x="136" y="128" text-anchor="middle" font-size="28" font-weight="900" fill="#00D9F5" filter="url(#gGlow)">SOL4</text>
+    <text class="mono note-4" x="136" y="128" text-anchor="middle" font-size="28" font-weight="900" fill="#FF9F1C" filter="url(#gGlow)">DO5</text>
+
+    <!-- Animated Sine Wave Oscilloscope -->
+    <rect x="34" y="154" width="204" height="52" rx="6" fill="#020617" stroke="#312E81" stroke-width="1"/>
+    <line x1="34" y1="180" x2="238" y2="180" stroke="#1E1B4B" stroke-width="1" stroke-dasharray="3 3"/>
+    <path class="wave-scroll" d="M 38 180 Q 54 156 70 180 T 102 180 T 134 180 T 166 180 T 198 180 T 230 180" fill="none" stroke="#C4B5FD" stroke-width="2.5" filter="url(#gGlow)"/>
+
+    <!-- 4-Bar Equalizer -->
+    <rect class="meq1" x="64" y="216" width="22" height="28" rx="3" fill="#00F5A0"/>
+    <rect class="meq2" x="102" y="216" width="22" height="28" rx="3" fill="#00D9F5"/>
+    <rect class="meq3" x="140" y="216" width="22" height="28" rx="3" fill="#A78BFA"/>
+    <rect class="meq4" x="178" y="216" width="22" height="28" rx="3" fill="#FF9F1C"/>
+
+    <text class="mono" x="136" y="256" text-anchor="middle" font-size="8.5" fill="#DDD6FE">UP: NOTE • SEL: PLAY • HOLD: EXIT</text>
+    <text class="mono" x="136" y="290" text-anchor="middle" font-size="10.5" fill="#C4B5FD">TIM2 8 kHz DDS • Soft Attack</text>
+  </g>
+</svg>

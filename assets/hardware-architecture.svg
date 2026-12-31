@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="STM32F401CC Hardware Architecture and Bus Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B16"/>
+      <stop offset="100%" stop-color="#0B152A"/>
+    </linearGradient>
+    <linearGradient id="mcuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#112240"/>
+      <stop offset="100%" stop-color="#0A192F"/>
+    </linearGradient>
+    <filter id="aGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .h1 { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: 17px; }
+    .h2 { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 700; font-size: 14px; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; font-size: 11px; }
+    .bus-base { fill: none; stroke: #1E3A5F; stroke-width: 2.5; stroke-linecap: round; }
+    .flow-out-cyan { fill: none; stroke: #00D9F5; stroke-width: 2.5; stroke-dasharray: 14 26; stroke-linecap: round; animation: flowFwd 1.4s linear infinite; }
+    .flow-out-green { fill: none; stroke: #00F5A0; stroke-width: 2.5; stroke-dasharray: 14 26; stroke-linecap: round; animation: flowFwd 1.6s linear infinite; }
+    .flow-out-orange { fill: none; stroke: #FF9F1C; stroke-width: 2.5; stroke-dasharray: 14 26; stroke-linecap: round; animation: flowFwd 1.3s linear infinite; }
+    .flow-in-purple { fill: none; stroke: #A78BFA; stroke-width: 2.5; stroke-dasharray: 14 26; stroke-linecap: round; animation: flowFwd 1.5s linear infinite; }
+    .flow-in-pink { fill: none; stroke: #FB7185; stroke-width: 2.5; stroke-dasharray: 14 26; stroke-linecap: round; animation: flowFwd 1.7s linear infinite; }
+    .mcu-ring { animation: ringPulse 2.8s ease-in-out infinite; }
+
+    @keyframes flowFwd {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes ringPulse {
+      0%, 100% { stroke-opacity: 0.45; }
+      50% { stroke-opacity: 1; }
+    }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="1196" height="436" rx="18" fill="url(#archBg)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text class="h1" x="600" y="34" text-anchor="middle" fill="#E2EEFF" letter-spacing="1">SYSTEM HARDWARE ARCHITECTURE &amp; PERIPHERAL BUS TOPOLOGY</text>
+
+  <!-- ================= ANIMATED BUS CONNECTIONS ================= -->
+  <!-- Left Inputs -> MCU -->
+  <!-- Push Buttons -> MCU -->
+  <path class="bus-base" d="M 332 106 L 456 106 L 456 168"/>
+  <path class="flow-out-green" d="M 332 106 L 456 106 L 456 168"/>
+
+  <!-- IR Receiver -> MCU -->
+  <path class="bus-base" d="M 332 224 L 444 224"/>
+  <path class="flow-in-purple" d="M 332 224 L 444 224"/>
+
+  <!-- MCU -> Buzzer -->
+  <path class="bus-base" d="M 456 284 L 456 346 L 332 346"/>
+  <path class="flow-in-pink" d="M 456 284 L 456 346 L 332 346"/>
+
+  <!-- MCU -> Right Outputs -->
+  <!-- MCU -> ST7735S TFT -->
+  <path class="bus-base" d="M 744 168 L 744 106 L 868 106"/>
+  <path class="flow-out-cyan" d="M 744 168 L 744 106 L 868 106"/>
+
+  <!-- MCU -> Dual 74HC595 + 8x8 Matrix -->
+  <path class="bus-base" d="M 756 224 L 868 224"/>
+  <path class="flow-out-orange" d="M 756 224 L 868 224"/>
+
+  <!-- MCU -> 8-Bit R-2R DAC + Audio Jack -->
+  <path class="bus-base" d="M 744 284 L 744 346 L 868 346"/>
+  <path class="flow-out-green" d="M 744 284 L 744 346 L 868 346"/>
+
+  <!-- Bus Badges -->
+  <g class="mono" font-weight="700" text-anchor="middle">
+    <rect x="348" y="88" width="96" height="20" rx="5" fill="#0A192F" stroke="#00F5A0" stroke-width="1"/>
+    <text x="396" y="102" fill="#00F5A0" font-size="9.5">GPIO PULL-UP</text>
+
+    <rect x="346" y="202" width="84" height="20" rx="5" fill="#0A192F" stroke="#A78BFA" stroke-width="1"/>
+    <text x="388" y="216" fill="#C4B5FD" font-size="9.5">EXTI7 + TIM3</text>
+
+    <rect x="348" y="328" width="96" height="20" rx="5" fill="#0A192F" stroke="#FB7185" stroke-width="1"/>
+    <text x="396" y="342" fill="#FDA4AF" font-size="9.5">GPIO PUSH-PULL</text>
+
+    <rect x="756" y="88" width="98" height="20" rx="5" fill="#0A192F" stroke="#00D9F5" stroke-width="1"/>
+    <text x="805" y="102" fill="#00D9F5" font-size="9.5">SPI1 @ 8 MHz</text>
+
+    <rect x="764" y="202" width="92" height="20" rx="5" fill="#0A192F" stroke="#FF9F1C" stroke-width="1"/>
+    <text x="810" y="216" fill="#FDBA74" font-size="9.5">16-BIT SERIAL</text>
+
+    <rect x="756" y="328" width="98" height="20" rx="5" fill="#0A192F" stroke="#00F5A0" stroke-width="1"/>
+    <text x="805" y="342" fill="#6EE7B7" font-size="9.5">8-BIT + TIM2</text>
+  </g>
+
+  <!-- ================= CENTER: STM32F401CC MCU ================= -->
+  <g transform="translate(444, 120)">
+    <!-- IC Pins Top & Bottom -->
+    <g fill="#38BDF8" opacity="0.65">
+      <rect x="44" y="-8" width="6" height="10" rx="1"/><rect x="70" y="-8" width="6" height="10" rx="1"/><rect x="96" y="-8" width="6" height="10" rx="1"/><rect x="122" y="-8" width="6" height="10" rx="1"/><rect x="148" y="-8" width="6" height="10" rx="1"/><rect x="174" y="-8" width="6" height="10" rx="1"/><rect x="200" y="-8" width="6" height="10" rx="1"/><rect x="226" y="-8" width="6" height="10" rx="1"/><rect x="252" y="-8" width="6" height="10" rx="1"/>
+      <rect x="44" y="210" width="6" height="10" rx="1"/><rect x="70" y="210" width="6" height="10" rx="1"/><rect x="96" y="210" width="6" height="10" rx="1"/><rect x="122" y="210" width="6" height="10" rx="1"/><rect x="148" y="210" width="6" height="10" rx="1"/><rect x="174" y="210" width="6" height="10" rx="1"/><rect x="200" y="210" width="6" height="10" rx="1"/><rect x="226" y="210" width="6" height="10" rx="1"/><rect x="252" y="210" width="6" height="10" rx="1"/>
+    </g>
+
+    <rect class="mcu-ring" x="0" y="0" width="312" height="212" rx="16" fill="url(#mcuGrad)" stroke="#00D9F5" stroke-width="2.2" filter="url(#aGlow)"/>
+    <circle cx="22" cy="22" r="5" fill="#00F5A0" opacity="0.8"/>
+    <text x="156" y="38" text-anchor="middle" font-family="'Segoe UI',sans-serif" font-size="21" font-weight="900" fill="#FFFFFF" letter-spacing="1">STM32F401CC</text>
+    <text class="mono" x="156" y="58" text-anchor="middle" fill="#00F5A0" font-weight="700">ARM Cortex-M4 • Bare-Metal C</text>
+
+    <!-- Internal Peripherals Mini Grid -->
+    <g transform="translate(18, 74)" class="mono" text-anchor="middle" font-weight="700">
+      <rect x="0" y="0" width="84" height="34" rx="6" fill="#0C213D" stroke="#00D9F5" stroke-width="1"/>
+      <text x="42" y="15" fill="#7DD3FC" font-size="10">RCC / HSI</text>
+      <text x="42" y="28" fill="#94A3B8" font-size="8.5">16MHz (84M PLL)</text>
+
+      <rect x="96" y="0" width="84" height="34" rx="6" fill="#0C213D" stroke="#00F5A0" stroke-width="1"/>
+      <text x="138" y="15" fill="#6EE7B7" font-size="10">FLASH/RAM</text>
+      <text x="138" y="28" fill="#94A3B8" font-size="8.5">256KB / 64KB</text>
+
+      <rect x="192" y="0" width="84" height="34" rx="6" fill="#0C213D" stroke="#A78BFA" stroke-width="1"/>
+      <text x="234" y="15" fill="#C4B5FD" font-size="10">NVIC / EXTI</text>
+      <text x="234" y="28" fill="#94A3B8" font-size="8.5">IRQ23 • IRQ28</text>
+
+      <rect x="0" y="46" width="84" height="34" rx="6" fill="#0C213D" stroke="#FF9F1C" stroke-width="1"/>
+      <text x="42" y="61" fill="#FDBA74" font-size="10">TIM2 / TIM3</text>
+      <text x="42" y="74" fill="#94A3B8" font-size="8.5">8kHz • 1µs</text>
+
+      <rect x="96" y="46" width="84" height="34" rx="6" fill="#0C213D" stroke="#38BDF8" stroke-width="1"/>
+      <text x="138" y="61" fill="#7DD3FC" font-size="10">SPI1 MASTER</text>
+      <text x="138" y="74" fill="#94A3B8" font-size="8.5">Mode 0 • AF5</text>
+
+      <rect x="192" y="46" width="84" height="34" rx="6" fill="#0C213D" stroke="#FB7185" stroke-width="1"/>
+      <text x="234" y="61" fill="#FDA4AF" font-size="10">SysTick 24b</text>
+      <text x="234" y="74" fill="#94A3B8" font-size="8.5">µs / ms Delay</text>
+    </g>
+
+    <text class="mono" x="156" y="196" text-anchor="middle" fill="#93B2D1" font-size="10">12 Custom Drivers • Zero HAL Dependencies</text>
+  </g>
+
+  <!-- ================= LEFT CARDS (INPUTS + BUZZER) ================= -->
+  <!-- Card 1: Push Buttons -->
+  <g transform="translate(36, 58)">
+    <rect x="0" y="0" width="296" height="96" rx="12" fill="#0D192E" stroke="#00F5A0" stroke-width="1.4"/>
+    <text class="h2" x="18" y="26" fill="#00F5A0">Tactile Push Buttons</text>
+    <text class="mono" x="18" y="48" fill="#E2E8F0">UP: PB0  •  DOWN: PB1  •  SELECT: PB3</text>
+    <text class="mono" x="18" y="67" fill="#93B2D1">Active-Low w/ Internal Pull-Up</text>
+    <text class="mono" x="18" y="84" fill="#6EE7B7">Unified Input_ReadPin() Engine</text>
+  </g>
+
+  <!-- Card 2: NEC IR Remote -->
+  <g transform="translate(36, 176)">
+    <rect x="0" y="0" width="296" height="96" rx="12" fill="#0D192E" stroke="#A78BFA" stroke-width="1.4"/>
+    <text class="h2" x="18" y="26" fill="#C4B5FD">NEC Infrared Remote Control</text>
+    <text class="mono" x="18" y="48" fill="#E2E8F0">Receiver Pin: PB7 (EXTI9_5 Both Edges)</text>
+    <text class="mono" x="18" y="67" fill="#93B2D1">TIM3 1 µs Pulse Width • 5-State FSM</text>
+    <text class="mono" x="18" y="84" fill="#DDD6FE">32-Bit XOR Checksum Validation</text>
+  </g>
+
+  <!-- Card 3: Piezo Buzzer -->
+  <g transform="translate(36, 294)">
+    <rect x="0" y="0" width="296" height="96" rx="12" fill="#0D192E" stroke="#FB7185" stroke-width="1.4"/>
+    <text class="h2" x="18" y="26" fill="#FDA4AF">Piezo Buzzer SFX Engine</text>
+    <text class="mono" x="18" y="48" fill="#E2E8F0">Output Pin: PB6 (Push-Pull)</text>
+    <text class="mono" x="18" y="67" fill="#93B2D1">10 Distinct Patterns: Click, Eat, Match,</text>
+    <text class="mono" x="18" y="84" fill="#FDA4AF">Correct, Wrong, Win, GameOver, HiScore</text>
+  </g>
+
+  <!-- ================= RIGHT CARDS (DISPLAYS + DAC) ================= -->
+  <!-- Card 4: ST7735S TFT -->
+  <g transform="translate(868, 58)">
+    <rect x="0" y="0" width="296" height="96" rx="12" fill="#0D192E" stroke="#00D9F5" stroke-width="1.4"/>
+    <text class="h2" x="18" y="26" fill="#00D9F5">ST7735S 1.8" Color TFT</text>
+    <text class="mono" x="18" y="48" fill="#E2E8F0">SCK: PA5 • MOSI: PA7 • CS: PA4</text>
+    <text class="mono" x="18" y="67" fill="#E2E8F0">DC(A0): PA6 • RST: PA3 (128×160)</text>
+    <text class="mono" x="18" y="84" fill="#7DD3FC">RGB565 • 5×7 Scalable Font • Partial Redraw</text>
+  </g>
+
+  <!-- Card 5: 8x8 LED Matrix -->
+  <g transform="translate(868, 176)">
+    <rect x="0" y="0" width="296" height="96" rx="12" fill="#0D192E" stroke="#FF9F1C" stroke-width="1.4"/>
+    <text class="h2" x="18" y="26" fill="#FF9F1C">8×8 LED Matrix (Dual 74HC595)</text>
+    <text class="mono" x="18" y="48" fill="#E2E8F0">DATA: PA0 • CLOCK: PA1 • LATCH: PA2</text>
+    <text class="mono" x="18" y="67" fill="#93B2D1">Cascaded 16-Bit Shift Registers (Col+Row)</text>
+    <text class="mono" x="18" y="84" fill="#FDBA74">Row-Multiplexed Icons &amp; 4-Bar Equalizer</text>
+  </g>
+
+  <!-- Card 6: 8-Bit R-2R DAC -->
+  <g transform="translate(868, 294)">
+    <rect x="0" y="0" width="296" height="96" rx="12" fill="#0D192E" stroke="#00F5A0" stroke-width="1.4"/>
+    <text class="h2" x="18" y="26" fill="#00F5A0">8-Bit R-2R DAC &amp; Audio Jack</text>
+    <text class="mono" x="18" y="48" fill="#E2E8F0">Bits 0–4: PA8–PA12</text>
+    <text class="mono" x="18" y="67" fill="#E2E8F0">Bits 5–7: PC15, PC13, PC14</text>
+    <text class="mono" x="18" y="84" fill="#6EE7B7">8 kHz DDS Sine LUT • 14 Notes (DO4–SI5)</text>
+  </g>
+</svg>

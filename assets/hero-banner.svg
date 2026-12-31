@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Gaming Hub STM32F401CC Animated Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="50%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#071B26"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5A0"/>
+      <stop offset="50%" stop-color="#00D9F5"/>
+      <stop offset="100%" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5A0" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#00D9F5" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FF7B00" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F5A0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F5A0" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00F5A0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00D9F5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00D9F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F5A0" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#00F5A0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="4" y="4" width="1192" height="352" rx="20"/>
+    </clipPath>
+    <clipPath id="tftClip">
+      <rect x="780" y="64" width="148" height="184" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .pcb-trace {
+      fill: none;
+      stroke: #16314A;
+      stroke-width: 1.5;
+    }
+    .pulse-line-cyan {
+      fill: none;
+      stroke: #00D9F5;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 28 240;
+      animation: dashFlow 4.2s linear infinite;
+    }
+    .pulse-line-green {
+      fill: none;
+      stroke: #00F5A0;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 24 220;
+      animation: dashFlow 3.5s linear infinite reverse;
+    }
+    .pulse-line-orange {
+      fill: none;
+      stroke: #FF8C00;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-dasharray: 20 260;
+      animation: dashFlow 5s linear infinite;
+    }
+    .scanline {
+      animation: scanMove 4.5s ease-in-out infinite;
+    }
+    .float-slow {
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .blink-cursor {
+      animation: blink 1s step-end infinite;
+    }
+    .led-pulse-1 { animation: ledGlow 1.6s ease-in-out infinite; }
+    .led-pulse-2 { animation: ledGlow 1.6s ease-in-out 0.35s infinite; }
+    .led-pulse-3 { animation: ledGlow 1.6s ease-in-out 0.7s infinite; }
+    .led-pulse-4 { animation: ledGlow 1.6s ease-in-out 1.05s infinite; }
+    .ir-wave-1 { animation: irExpand 2.2s ease-out infinite; transform-origin: 1094px 86px; }
+    .ir-wave-2 { animation: irExpand 2.2s ease-out 0.7s infinite; transform-origin: 1094px 86px; }
+    .ir-wave-3 { animation: irExpand 2.2s ease-out 1.4s infinite; transform-origin: 1094px 86px; }
+    .snake-move { animation: snakeSlide 3.6s ease-in-out infinite; }
+    .food-blink { animation: foodPulse 1.1s ease-in-out infinite; }
+    .pill-glow { animation: pillBreath 3s ease-in-out infinite; }
+    .eq-b1 { transform-box: fill-box; transform-origin: bottom; animation: eqScale1 1.2s ease-in-out infinite; }
+    .eq-b2 { transform-box: fill-box; transform-origin: bottom; animation: eqScale2 0.9s ease-in-out infinite; }
+    .eq-b3 { transform-box: fill-box; transform-origin: bottom; animation: eqScale3 1.4s ease-in-out infinite; }
+    .eq-b4 { transform-box: fill-box; transform-origin: bottom; animation: eqScale4 1.1s ease-in-out infinite; }
+    .status-dot { animation: dotPulse 1.8s ease-in-out infinite; }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 280; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes scanMove {
+      0% { transform: translateY(-40px); }
+      50% { transform: translateY(340px); }
+      100% { transform: translateY(-40px); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    @keyframes ledGlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes irExpand {
+      0% { opacity: 0.95; transform: scale(0.7); }
+      100% { opacity: 0; transform: scale(1.65); }
+    }
+    @keyframes snakeSlide {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(26px, 0px); }
+      50% { transform: translate(26px, 18px); }
+      75% { transform: translate(0px, 18px); }
+    }
+    @keyframes foodPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes pillBreath {
+      0%, 100% { stroke-opacity: 0.45; }
+      50% { stroke-opacity: 1; }
+    }
+    @keyframes eqScale1 {
+      0%, 100% { transform: scaleY(0.38); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes eqScale2 {
+      0%, 100% { transform: scaleY(0.95); }
+      50% { transform: scaleY(0.32); }
+    }
+    @keyframes eqScale3 {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes eqScale4 {
+      0%, 100% { transform: scaleY(0.88); }
+      50% { transform: scaleY(0.42); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Main Card Background -->
+  <rect x="4" y="4" width="1192" height="352" rx="20" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2"/>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Ambient Glow Orbs -->
+    <circle cx="240" cy="140" r="240" fill="url(#glowGreen)"/>
+    <circle cx="960" cy="180" r="260" fill="url(#glowCyan)"/>
+
+    <!-- Subtle PCB Grid Dots -->
+    <g fill="#1B3552" opacity="0.45">
+      <circle cx="40" cy="40" r="1.3"/><circle cx="80" cy="40" r="1.3"/><circle cx="120" cy="40" r="1.3"/><circle cx="160" cy="40" r="1.3"/>
+      <circle cx="40" cy="80" r="1.3"/><circle cx="80" cy="80" r="1.3"/><circle cx="120" cy="80" r="1.3"/><circle cx="160" cy="80" r="1.3"/>
+      <circle cx="40" cy="300" r="1.3"/><circle cx="80" cy="300" r="1.3"/><circle cx="120" cy="300" r="1.3"/><circle cx="160" cy="300" r="1.3"/>
+      <circle cx="580" cy="40" r="1.3"/><circle cx="620" cy="40" r="1.3"/><circle cx="660" cy="40" r="1.3"/><circle cx="700" cy="40" r="1.3"/>
+      <circle cx="580" cy="320" r="1.3"/><circle cx="620" cy="320" r="1.3"/><circle cx="660" cy="320" r="1.3"/><circle cx="700" cy="320" r="1.3"/>
+    </g>
+
+    <!-- PCB Circuit Traces + Animated Data Pulses -->
+    <path class="pcb-trace" d="M 0 68 L 120 68 L 152 36 L 440 36 L 470 66 L 730 66"/>
+    <path class="pulse-line-cyan" d="M 0 68 L 120 68 L 152 36 L 440 36 L 470 66 L 730 66"/>
+
+    <path class="pcb-trace" d="M 0 318 L 210 318 L 240 288 L 620 288 L 650 318 L 1200 318"/>
+    <path class="pulse-line-green" d="M 0 318 L 210 318 L 240 288 L 620 288 L 650 318 L 1200 318"/>
+
+    <path class="pcb-trace" d="M 730 170 L 760 170 L 760 280 L 1160 280 L 1200 240"/>
+    <path class="pulse-line-orange" d="M 730 170 L 760 170 L 760 280 L 1160 280 L 1200 240"/>
+
+    <!-- Subtle Vertical Scanline -->
+    <rect class="scanline" x="0" y="0" width="1200" height="36" fill="url(#scanGrad)"/>
+
+    <!-- Top Live Status Pill -->
+    <g transform="translate(56, 46)">
+      <rect x="0" y="0" width="298" height="28" rx="14" fill="#0A192F" stroke="#00F5A0" stroke-width="1" stroke-opacity="0.6"/>
+      <circle class="status-dot" cx="16" cy="14" r="4.5" fill="#00F5A0" filter="url(#softGlow)"/>
+      <text x="30" y="18.5" font-family="'JetBrains Mono','Fira Code','Consolas',monospace" font-size="11.5" font-weight="700" fill="#8BFCE0" letter-spacing="1.2">STM32F401CC • ARM CORTEX-M4</text>
+    </g>
+
+    <!-- Main Glowing Title -->
+    <text x="54" y="148" font-family="'Segoe UI','SF Pro Display',system-ui,sans-serif" font-size="68" font-weight="900" fill="url(#titleGrad)" filter="url(#neonGlow)" letter-spacing="2">GAMING HUB</text>
+
+    <!-- Subtitle with Blinking Terminal Cursor -->
+    <text x="56" y="184" font-family="'JetBrains Mono','Fira Code','Consolas',monospace" font-size="17" font-weight="600" fill="#E2EEFF" letter-spacing="0.4">
+      Bare-Metal Embedded Gaming Console in Pure Register-Level C
+    </text>
+    <rect class="blink-cursor" x="668" y="168" width="9" height="19" rx="1.5" fill="#00F5A0"/>
+
+    <!-- Secondary Description Line -->
+    <text x="56" y="214" font-family="'Segoe UI',system-ui,sans-serif" font-size="14" fill="#93B2D1">
+      4 Interactive Games • 12 Custom Drivers • ST7735S TFT • Dual-74HC595 8×8 Matrix • NEC IR • 8-Bit R-2R DAC
+    </text>
+
+    <!-- Feature Spec Pills -->
+    <g transform="translate(56, 236)" font-family="'JetBrains Mono','Consolas',monospace" font-size="11.5" font-weight="700">
+      <rect class="pill-glow" x="0" y="0" width="138" height="32" rx="8" fill="#0E2239" stroke="#00F5A0" stroke-width="1.2"/>
+      <text x="69" y="20" text-anchor="middle" fill="#00F5A0">12 DRIVERS</text>
+
+      <rect class="pill-glow" x="150" y="0" width="142" height="32" rx="8" fill="#0E2239" stroke="#00D9F5" stroke-width="1.2"/>
+      <text x="221" y="20" text-anchor="middle" fill="#00D9F5">SPI1 @ 8 MHz</text>
+
+      <rect class="pill-glow" x="304" y="0" width="152" height="32" rx="8" fill="#0E2239" stroke="#FF9F1C" stroke-width="1.2"/>
+      <text x="380" y="20" text-anchor="middle" fill="#FF9F1C">8 kHz DDS DAC</text>
+
+      <rect class="pill-glow" x="468" y="0" width="146" height="32" rx="8" fill="#0E2239" stroke="#A78BFA" stroke-width="1.2"/>
+      <text x="541" y="20" text-anchor="middle" fill="#C4B5FD">NEC IR + BTN</text>
+    </g>
+
+    <!-- RIGHT SIDE: Animated Embedded Hardware Console Preview -->
+    <g class="float-slow">
+      <!-- Console PCB Chassis -->
+      <rect x="752" y="34" width="404" height="278" rx="16" fill="#0C172B" stroke="#1E3A5F" stroke-width="2"/>
+      <rect x="760" y="42" width="388" height="262" rx="12" fill="#08101E" stroke="#152A45" stroke-width="1"/>
+
+      <!-- Mounting Screw Holes -->
+      <circle cx="770" cy="52" r="3.5" fill="#1E3A5F" stroke="#3B6998" stroke-width="1"/>
+      <circle cx="1138" cy="52" r="3.5" fill="#1E3A5F" stroke="#3B6998" stroke-width="1"/>
+      <circle cx="770" cy="294" r="3.5" fill="#1E3A5F" stroke="#3B6998" stroke-width="1"/>
+      <circle cx="1138" cy="294" r="3.5" fill="#1E3A5F" stroke="#3B6998" stroke-width="1"/>
+
+      <!-- ST7735S 1.8" TFT Display Module -->
+      <rect x="774" y="56" width="160" height="202" rx="10" fill="#121E33" stroke="#00D9F5" stroke-width="1.5"/>
+      <rect x="780" y="64" width="148" height="184" rx="8" fill="#040812"/>
+      <text x="854" y="274" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#58A6FF" font-weight="700">ST7735S 128×160</text>
+
+      <!-- Inside Animated TFT Screen -->
+      <g clip-path="url(#tftClip)">
+        <text x="854" y="83" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="800" fill="#00F5A0">GAMING HUB</text>
+        <line x1="788" y1="90" x2="920" y2="90" stroke="#1E3A5F" stroke-width="1"/>
+
+        <!-- Live Mini Snake Arena on TFT -->
+        <rect x="788" y="96" width="132" height="82" rx="4" fill="#02050B" stroke="#2D4F7C" stroke-width="1"/>
+        <!-- Animated Snake -->
+        <g class="snake-move">
+          <rect x="804" y="122" width="10" height="10" rx="2" fill="#94A3B8"/>
+          <rect x="815" y="122" width="10" height="10" rx="2" fill="#CBD5E1"/>
+          <rect x="826" y="122" width="10" height="10" rx="2" fill="#E2E8F0"/>
+          <rect x="837" y="122" width="10" height="10" rx="2" fill="#00F5A0" filter="url(#softGlow)"/>
+        </g>
+        <!-- Pulsing Food -->
+        <rect class="food-blink" x="888" y="146" width="10" height="10" rx="2" fill="#FF8C00" filter="url(#softGlow)"/>
+
+        <!-- Mini Audio Equalizer at Bottom of TFT -->
+        <text x="790" y="192" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#93B2D1">AUDIO DDS 8kHz</text>
+        <rect class="eq-b1" x="796" y="196" width="14" height="32" rx="2" fill="#00F5A0"/>
+        <rect class="eq-b2" x="822" y="196" width="14" height="32" rx="2" fill="#00D9F5"/>
+        <rect class="eq-b3" x="848" y="196" width="14" height="32" rx="2" fill="#7C5CFF"/>
+        <rect class="eq-b4" x="874" y="196" width="14" height="32" rx="2" fill="#FF8C00"/>
+        <rect class="eq-b1" x="900" y="196" width="14" height="32" rx="2" fill="#00F5A0"/>
+
+        <text x="854" y="242" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#00D9F5">PRESS SELECT</text>
+      </g>
+
+      <!-- 8x8 LED Matrix Module (Right Top) -->
+      <rect x="954" y="106" width="118" height="118" rx="8" fill="#101828" stroke="#FF5E5B" stroke-width="1.4"/>
+      <text x="1013" y="240" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#FF8FA3" font-weight="700">8×8 LED MATRIX</text>
+
+      <!-- 8x8 LED Dots (Actual Menu/Smiley/Equalizer pattern glowing!) -->
+      <g transform="translate(964, 116)">
+        <!-- Dim base grid (64 LEDs) -->
+        <g fill="#261822">
+          <!-- Row 0 -->
+          <circle cx="6" cy="6" r="3.6"/><circle cx="19" cy="6" r="3.6"/><circle cx="32" cy="6" r="3.6"/><circle cx="45" cy="6" r="3.6"/><circle cx="58" cy="6" r="3.6"/><circle cx="71" cy="6" r="3.6"/><circle cx="84" cy="6" r="3.6"/><circle cx="97" cy="6" r="3.6"/>
+          <!-- Row 1 -->
+          <circle cx="6" cy="19" r="3.6"/><circle cx="19" cy="19" r="3.6"/><circle cx="32" cy="19" r="3.6"/><circle cx="45" cy="19" r="3.6"/><circle cx="58" cy="19" r="3.6"/><circle cx="71" cy="19" r="3.6"/><circle cx="84" cy="19" r="3.6"/><circle cx="97" cy="19" r="3.6"/>
+          <!-- Row 2 -->
+          <circle cx="6" cy="32" r="3.6"/><circle cx="19" cy="32" r="3.6"/><circle cx="32" cy="32" r="3.6"/><circle cx="45" cy="32" r="3.6"/><circle cx="58" cy="32" r="3.6"/><circle cx="71" cy="32" r="3.6"/><circle cx="84" cy="32" r="3.6"/><circle cx="97" cy="32" r="3.6"/>
+          <!-- Row 3 -->
+          <circle cx="6" cy="45" r="3.6"/><circle cx="19" cy="45" r="3.6"/><circle cx="32" cy="45" r="3.6"/><circle cx="45" cy="45" r="3.6"/><circle cx="58" cy="45" r="3.6"/><circle cx="71" cy="45" r="3.6"/><circle cx="84" cy="45" r="3.6"/><circle cx="97" cy="45" r="3.6"/>
+          <!-- Row 4 -->
+          <circle cx="6" cy="58" r="3.6"/><circle cx="19" cy="58" r="3.6"/><circle cx="32" cy="58" r="3.6"/><circle cx="45" cy="58" r="3.6"/><circle cx="58" cy="58" r="3.6"/><circle cx="71" cy="58" r="3.6"/><circle cx="84" cy="58" r="3.6"/><circle cx="97" cy="58" r="3.6"/>
+          <!-- Row 5 -->
+          <circle cx="6" cy="71" r="3.6"/><circle cx="19" cy="71" r="3.6"/><circle cx="32" cy="71" r="3.6"/><circle cx="45" cy="71" r="3.6"/><circle cx="58" cy="71" r="3.6"/><circle cx="71" cy="71" r="3.6"/><circle cx="84" cy="71" r="3.6"/><circle cx="97" cy="71" r="3.6"/>
+          <!-- Row 6 -->
+          <circle cx="6" cy="84" r="3.6"/><circle cx="19" cy="84" r="3.6"/><circle cx="32" cy="84" r="3.6"/><circle cx="45" cy="84" r="3.6"/><circle cx="58" cy="84" r="3.6"/><circle cx="71" cy="84" r="3.6"/><circle cx="84" cy="84" r="3.6"/><circle cx="97" cy="84" r="3.6"/>
+          <!-- Row 7 -->
+          <circle cx="6" cy="97" r="3.6"/><circle cx="19" cy="97" r="3.6"/><circle cx="32" cy="97" r="3.6"/><circle cx="45" cy="97" r="3.6"/><circle cx="58" cy="97" r="3.6"/><circle cx="71" cy="97" r="3.6"/><circle cx="84" cy="97" r="3.6"/><circle cx="97" cy="97" r="3.6"/>
+        </g>
+
+        <!-- Glowing Active Pattern (Smiley/Memory icon 0x3C,0x42,0xA5,0x81,0xA5,0x99,0x42,0x3C) -->
+        <g fill="#FF4D6D" filter="url(#softGlow)">
+          <!-- Outer ring -->
+          <circle class="led-pulse-1" cx="32" cy="6" r="3.8"/><circle class="led-pulse-1" cx="45" cy="6" r="3.8"/><circle class="led-pulse-1" cx="58" cy="6" r="3.8"/><circle class="led-pulse-1" cx="71" cy="6" r="3.8"/>
+          <circle class="led-pulse-2" cx="19" cy="19" r="3.8"/><circle class="led-pulse-2" cx="84" cy="19" r="3.8"/>
+          <circle class="led-pulse-3" cx="6" cy="32" r="3.8"/><circle class="led-pulse-3" cx="97" cy="32" r="3.8"/>
+          <circle class="led-pulse-3" cx="6" cy="45" r="3.8"/><circle class="led-pulse-3" cx="97" cy="45" r="3.8"/>
+          <circle class="led-pulse-2" cx="6" cy="58" r="3.8"/><circle class="led-pulse-2" cx="97" cy="58" r="3.8"/>
+          <circle class="led-pulse-2" cx="19" cy="84" r="3.8"/><circle class="led-pulse-2" cx="84" cy="84" r="3.8"/>
+          <circle class="led-pulse-1" cx="32" cy="97" r="3.8"/><circle class="led-pulse-1" cx="45" cy="97" r="3.8"/><circle class="led-pulse-1" cx="58" cy="97" r="3.8"/><circle class="led-pulse-1" cx="71" cy="97" r="3.8"/>
+          <!-- Eyes & Smile -->
+          <circle class="led-pulse-4" cx="32" cy="32" r="4"/><circle class="led-pulse-4" cx="71" cy="32" r="4"/>
+          <circle class="led-pulse-4" cx="32" cy="58" r="3.8"/><circle class="led-pulse-4" cx="71" cy="58" r="3.8"/>
+          <circle class="led-pulse-4" cx="45" cy="71" r="3.8"/><circle class="led-pulse-4" cx="58" cy="71" r="3.8"/>
+        </g>
+      </g>
+
+      <!-- IR Receiver Dome + Animated Radio Waves (Top Right) -->
+      <circle cx="1094" cy="86" r="10" fill="#1E293B" stroke="#A78BFA" stroke-width="1.5"/>
+      <circle cx="1094" cy="86" r="4.5" fill="#A78BFA" filter="url(#softGlow)"/>
+      <circle class="ir-wave-1" cx="1094" cy="86" r="14" fill="none" stroke="#A78BFA" stroke-width="1.4"/>
+      <circle class="ir-wave-2" cx="1094" cy="86" r="14" fill="none" stroke="#00D9F5" stroke-width="1.4"/>
+      <circle class="ir-wave-3" cx="1094" cy="86" r="14" fill="none" stroke="#00F5A0" stroke-width="1.2"/>
+      <text x="1014" y="84" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#C4B5FD" font-weight="700">NEC IR (PB7)</text>
+
+      <!-- Tactile Buttons (Right Edge) -->
+      <g transform="translate(1090, 128)">
+        <rect x="0" y="0" width="42" height="24" rx="6" fill="#16243D" stroke="#00F5A0" stroke-width="1.2"/>
+        <text x="21" y="15.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#00F5A0" font-weight="700">UP</text>
+
+        <rect x="0" y="34" width="42" height="24" rx="6" fill="#16243D" stroke="#00D9F5" stroke-width="1.2"/>
+        <text x="21" y="49.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#00D9F5" font-weight="700">DOWN</text>
+
+        <rect x="0" y="68" width="42" height="24" rx="6" fill="#1F2937" stroke="#FF9F1C" stroke-width="1.4"/>
+        <text x="21" y="83.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#FF9F1C" font-weight="700">SEL</text>
+      </g>
+
+      <!-- Bottom Chip Label Bar -->
+      <rect x="954" y="256" width="178" height="32" rx="6" fill="#0E1D34" stroke="#234168" stroke-width="1"/>
+      <text x="1043" y="276" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#7DD3FC" font-weight="700">256KB FLASH • 64KB RAM</text>
+    </g>
+  </g>
+</svg>

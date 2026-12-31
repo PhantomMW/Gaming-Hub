@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 22" width="1200" height="22" role="img" aria-label="Neon Circuit Divider">
+  <defs>
+    <linearGradient id="divTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5A0" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#00F5A0" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#00D9F5" stop-opacity="0.6"/>
+      <stop offset="80%" stop-color="#7C5CFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7C5CFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="laserBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F5A0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F5A0" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#00D9F5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .sweep { animation: laserSweep 3.4s ease-in-out infinite; }
+    .node-pulse { animation: nPulse 2s ease-in-out infinite; }
+    @keyframes laserSweep {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(1220px); }
+    }
+    @keyframes nPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+  </style>
+  <rect x="0" y="10" width="1200" height="2" fill="url(#divTrack)"/>
+  <rect class="sweep" x="0" y="9" width="220" height="4" rx="2" fill="url(#laserBeam)"/>
+  <polygon class="node-pulse" points="600,4 607,11 600,18 593,11" fill="#00D9F5"/>
+  <circle class="node-pulse" cx="576" cy="11" r="2.2" fill="#00F5A0"/>
+  <circle class="node-pulse" cx="624" cy="11" r="2.2" fill="#7C5CFF"/>
+</svg>
